@@ -71,6 +71,8 @@ def media(item):
     """把佇列項目換成要發的內容：(說明文字, [圖片或影片網址])。"""
     if "article" in item:
         i, a = ARTICLE[item["article"]]
+        if item["kind"] == "text":  # 純文字長文：FB 用 fb 欄位，Threads 用 threads_parts 串文
+            return a.get("fb") or a["threads"], []
         urls = [f"{BASE_URL}/ig/{i:02d}-{a['slug']}-{j}.jpg" for j in range(1, len(a["ig_slides"]) + 1)]
         # 臉書和 Threads 的連結點得開，用附網址的 Threads 版；IG 用說明文字版
         text = a["threads"] if item["platform"] in ("threads", "facebook") else a["ig_caption"]
@@ -101,7 +103,30 @@ def post_instagram(item, token):
     return f"IG @{me.get('username')} 已發布，media id {mid}"
 
 
+def post_threads_chain(item, token):
+    """純文字串文：第一則發主文，後面每則回覆上一則（每則 500 字內）。"""
+    _, a = ARTICLE[item["article"]]
+    parts = a["threads_parts"]
+    for p in parts:
+        assert len(p) <= 500, f"Threads 單則超過 500 字：{len(p)}"
+    if DRY:
+        return f"(試跑) Threads 串文：{len(parts)} 則，" + "/".join(str(len(p)) for p in parts) + " 字"
+    me = call("GET", f"{TH}/me", fields="id,username", access_token=token)
+    prev = None
+    for p in parts:
+        params = {"media_type": "TEXT", "text": p}
+        if prev:
+            params["reply_to_id"] = prev
+        cid = call("POST", f"{TH}/{me['id']}/threads", access_token=token, **params)["id"]
+        wait_ready(f"{TH}/{cid}", token, "status")
+        time.sleep(10)
+        prev = call("POST", f"{TH}/{me['id']}/threads_publish", creation_id=cid, access_token=token)["id"]
+    return f"Threads @{me.get('username')} 已發布串文 {len(parts)} 則"
+
+
 def post_threads(item, token):
+    if item["kind"] == "text":
+        return post_threads_chain(item, token)
     text, urls = media(item)
     assert len(text) <= 500, f"Threads 超過 500 字：{len(text)}"
     check_public(urls[0])
@@ -134,6 +159,9 @@ def post_facebook(item, token):
             "→ 請照 SETUP-autopost.md「拿到永久的粉絲專頁權杖」第 3 步，改用 me/accounts 裡面粉專的 access_token。")
     if DRY:
         return f"(試跑) FB 粉專「{page['name']}」{item['kind']}：{len(urls)} 個檔案，說明 {len(text)} 字"
+    if item["kind"] == "text":
+        pid = call("POST", f"{FB}/{page['id']}/feed", message=text, access_token=token)["id"]
+        return f"FB {page.get('name')} 已發布文字貼文，post id {pid}"
     if item["kind"] == "reel":
         vid = call("POST", f"{FB}/{page['id']}/videos", file_url=urls[0], description=text, access_token=token)["id"]
         return f"FB {page.get('name')} 已發布影片，id {vid}"
