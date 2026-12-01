@@ -902,3 +902,13 @@ REELS = [{'slug': '2026-10-25-retrocession',
                    '\n'
                    '#九合一 #地方選舉 #三民主義 #中華民國 #中华民国',
  'music': None}]
+
+
+# 2026-12-01 使用者：之後發文不附參考資料。對尚未發布的集數與之後新增的集數，自動拿掉「參考：」行。
+import re as _re
+_NO_REF_FROM = "2026-11-29"  # 此日期（slug 前綴）以後的集數適用；已發布的舊集不動
+for _r in REELS:
+    if _r["slug"][:10] >= _NO_REF_FROM and not _r["slug"].startswith("2026-11-30-after"):
+        for _k in ("caption", "yt_description"):
+            if _k in _r:
+                _r[_k] = _re.sub(r"\n*(參考|参考)：[^\n]*", "", _r[_k])
