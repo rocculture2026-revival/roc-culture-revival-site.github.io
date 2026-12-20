@@ -536,5 +536,68 @@
   "kind": "reel",
   "reel": "2026-11-30-after-election",
   "approved": true
+ },
+ {
+  "id": "daily-threads-20261221",
+  "at": "2026-12-21T21:00:00+08:00",
+  "account": "main",
+  "platform": "threads",
+  "kind": "text",
+  "text": "如果政府明天宣布：你家的土地，地價由你自己報，報多少就照多少課稅。\n但報太低的話，政府可以照你報的價格直接買走。\n\n你會報多少？\n\n（這是孫中山一百年前設計的制度，叫「照價收買」）",
+  "approved": true
+ },
+ {
+  "id": "daily-threads-20261222",
+  "at": "2026-12-22T21:00:00+08:00",
+  "account": "main",
+  "platform": "threads",
+  "kind": "text",
+  "text": "今天冬至。\n你家吃湯圓還是水餃？甜的還是鹹的？\n\n南方吃湯圓、北方吃餃子，兩種習俗在臺灣同一張餐桌上都留了下來。這大概就是文化延續最自然的樣子。",
+  "approved": true
+ },
+ {
+  "id": "daily-threads-20261223",
+  "at": "2026-12-23T21:00:00+08:00",
+  "account": "main",
+  "platform": "threads",
+  "kind": "text",
+  "text": "不查資料，你還記得哪一句以前課本或周會上的三民主義？\n\n「天下為公」「民有、民治、民享」「耕者有其田」……\n留言寫下你記得的那一句。",
+  "approved": true
+ },
+ {
+  "id": "daily-threads-20261224",
+  "at": "2026-12-24T21:00:00+08:00",
+  "account": "main",
+  "platform": "threads",
+  "kind": "text",
+  "text": "「天下為公」四個字，你在哪裡看過？\n\n國父紀念館、學校禮堂、老街牌樓、阿公家的掛軸……\n歡迎留言分享，有照片更好。",
+  "approved": true
+ },
+ {
+  "id": "daily-threads-20261225",
+  "at": "2026-12-25T21:00:00+08:00",
+  "account": "main",
+  "platform": "threads",
+  "kind": "text",
+  "text": "12 月 25 日不只是聖誕節。\n1947 年的今天，《中華民國憲法》開始施行，所以這天也是行憲紀念日。\n\n你是哪一年第一次知道這件事的？",
+  "approved": true
+ },
+ {
+  "id": "daily-threads-20261226",
+  "at": "2026-12-26T21:00:00+08:00",
+  "account": "main",
+  "platform": "threads",
+  "kind": "text",
+  "text": "孫中山在三權之外多設了「考試權」，用意是讓做官靠考試，而不是靠關係。\n\n你覺得國家考試是臺灣最公平的制度之一嗎？為什麼？",
+  "approved": true
+ },
+ {
+  "id": "daily-threads-20261227",
+  "at": "2026-12-27T21:00:00+08:00",
+  "account": "main",
+  "platform": "threads",
+  "kind": "text",
+  "text": "如果能穿越回 1912 年 1 月 1 日中華民國成立那天，\n你最想跟當時的人說什麼？",
+  "approved": true
  }
 ]

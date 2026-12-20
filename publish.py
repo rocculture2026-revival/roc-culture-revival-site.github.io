@@ -105,8 +105,11 @@ def post_instagram(item, token):
 
 def post_threads_chain(item, token):
     """純文字串文：第一則發主文，後面每則回覆上一則（每則 500 字內）。"""
-    _, a = ARTICLE[item["article"]]
-    parts = a["threads_parts"]
+    if item.get("text"):  # 佇列直接附文字的短文（每日話題）
+        parts = [item["text"]]
+    else:
+        _, a = ARTICLE[item["article"]]
+        parts = a["threads_parts"]
     for p in parts:
         assert len(p) <= 500, f"Threads 單則超過 500 字：{len(p)}"
     if DRY:
